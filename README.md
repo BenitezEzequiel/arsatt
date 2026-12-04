@@ -12,6 +12,12 @@ PWA responsive para registrar y consultar trabajos de mantenimiento de motores y
 
 La aplicación permite crear cuentas desde la pantalla de acceso. Para un entorno real, restringí el alta de usuarios desde Firebase Authentication o reemplazá el registro abierto por invitaciones internas. La persistencia local de Firebase Authentication mantiene la sesión hasta cerrar sesión manualmente.
 
+## Publicación en GitHub Pages
+
+El workflow de `.github/workflows/pages.yml` construye y publica la app en cada push a `main`. En GitHub, habilitá **Settings → Pages → Build and deployment → Source: GitHub Actions**. Para habilitar Firebase en la web publicada, agregá estas variables en **Settings → Secrets and variables → Actions → Variables**: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_STORAGE_BUCKET` y `VITE_FIREBASE_APP_ID`. El ID de proyecto y sender ID ya están configurados en el workflow.
+
+La URL de Pages para este repositorio es `https://benitezequiel.github.io/arsatt/` una vez que termine correctamente el workflow.
+
 ## Funciones
 
 - Calendario mensual/semanal con selección de fecha y órdenes WO/CM diferenciadas.
