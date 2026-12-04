@@ -18,6 +18,18 @@ El workflow de `.github/workflows/pages.yml` construye y publica la app en cada 
 
 La URL de Pages para este repositorio es `https://benitezequiel.github.io/arsatt/` una vez que termine correctamente el workflow.
 
+## Publicación en Firebase Hosting
+
+El proyecto está asociado a Firebase `arsa-1fa11`. Con Node.js 20 o superior instalado, ejecutá desde la raíz:
+
+```powershell
+npm install
+npx firebase login
+npm run deploy
+```
+
+`npm run deploy` compila la app en `dist` y la publica en Firebase Hosting. La primera vez, Firebase puede pedir habilitar Hosting en la consola. La URL se muestra al terminar el deploy (normalmente `https://arsa-1fa11.web.app`). Para compilar con login Firebase, completá también `.env.local` con la configuración de la app web descrita en `.env.example`.
+
 ## Funciones
 
 - Calendario mensual/semanal con selección de fecha y órdenes WO/CM diferenciadas.
